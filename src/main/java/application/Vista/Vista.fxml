@@ -32,18 +32,18 @@
       <!-- =================================================================== -->
       <StackPane fx:id="paneInicio" styleClass="fondo-inicio">
          <children>
-            <VBox alignment="CENTER" maxHeight="-Infinity" maxWidth="640.0" spacing="22.0">
+            <VBox alignment="CENTER" maxHeight="-Infinity" maxWidth="560.0" spacing="16.0">
                <padding>
                   <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
                </padding>
                <children>
                   <StackPane maxHeight="-Infinity" maxWidth="-Infinity"
-                             style="-fx-background-color: white; -fx-background-radius: 18; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.30), 22, 0, 0, 8);">
+                             style="-fx-background-color: #FFFFFF; -fx-background-radius: 10; -fx-border-color: #E4E4E7; -fx-border-radius: 10;">
                      <padding>
                         <Insets bottom="6.0" left="6.0" right="6.0" top="6.0" />
                      </padding>
                      <children>
-                        <ImageView fx:id="imgLogoInicio" fitWidth="220.0" pickOnBounds="true" preserveRatio="true" smooth="true">
+                        <ImageView fx:id="imgLogoInicio" fitWidth="180.0" pickOnBounds="true" preserveRatio="true" smooth="true">
                            <image>
                               <Image url="@logo-fi.png" />
                            </image>
@@ -53,14 +53,14 @@
 
                   <Label styleClass="inicio-titulo" text="Apartado de espacios" />
                   <Label alignment="CENTER" styleClass="inicio-sub"
-                         text="Laboratorios, salones y otros espacios  ·  Facultad de Ingeniería"
+                         text="Laboratorios, salones y otros espacios · Facultad de Ingeniería"
                          textAlignment="CENTER" wrapText="true" />
 
-                  <VBox maxHeight="-Infinity" maxWidth="400.0" minWidth="340.0" prefWidth="400.0"
-                        spacing="12.0" styleClass="acceso-tarjeta">
+                  <VBox maxHeight="-Infinity" maxWidth="360.0" minWidth="320.0" prefWidth="360.0"
+                        spacing="10.0" styleClass="acceso-tarjeta">
                      <children>
                         <Button fx:id="btnInicioIngresar" defaultButton="true" maxWidth="1.7976931348623157E308"
-                                style="-fx-font-size: 15px; -fx-padding: 12 18;" styleClass="btn-primario"
+                                style="-fx-padding: 10 16;" styleClass="btn-primario"
                                 text="Ingresar al sistema" />
                         <Button fx:id="btnInicioAyuda" maxWidth="1.7976931348623157E308" text="¿Cómo funciona?" />
                         <Button fx:id="btnInicioSalir" maxWidth="1.7976931348623157E308" styleClass="btn-peligro" text="Salir" />
@@ -70,10 +70,10 @@
             </VBox>
 
             <Label styleClass="inicio-pie"
-                   text="Base de datos persistente Microsoft Access (.accdb) conectada vía UCanAccess."
+                   text="F11 para pantalla completa"
                    StackPane.alignment="BOTTOM_CENTER">
                <StackPane.margin>
-                  <Insets bottom="20.0" />
+                  <Insets bottom="18.0" />
                </StackPane.margin>
             </Label>
 
@@ -96,17 +96,17 @@
             <Insets bottom="30.0" left="30.0" right="30.0" top="30.0" />
          </padding>
          <children>
-            <VBox maxHeight="-Infinity" maxWidth="540.0" minWidth="420.0" spacing="18.0" styleClass="acceso-tarjeta">
+            <VBox maxHeight="-Infinity" maxWidth="480.0" minWidth="380.0" spacing="14.0" styleClass="acceso-tarjeta">
                <children>
                   <Label styleClass="acceso-titulo" text="Apartado de espacios" />
                   <Label styleClass="subtitulo-pagina" text="Elija con qué rol desea ingresar." wrapText="true" />
 
-                  <ToggleButton fx:id="tbRolJefe" maxWidth="1.7976931348623157E308" maxHeight="84.0" minHeight="84.0"
-                                prefHeight="84.0" selected="true" styleClass="rol-btn">
+                  <ToggleButton fx:id="tbRolJefe" maxWidth="1.7976931348623157E308" maxHeight="74.0" minHeight="74.0"
+                                prefHeight="74.0" selected="true" styleClass="rol-btn">
                      <graphic>
                         <VBox spacing="3.0">
                            <children>
-                              <Label style="-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #0F2A4A;"
+                              <Label style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #18181B;"
                                      text="Jefe de Laboratorio" />
                               <Label minHeight="-Infinity" styleClass="rol-desc"
                                      text="Se encarga de todo el sistema: aprueba solicitudes, administra espacios, docentes y reportes"
@@ -116,12 +116,12 @@
                      </graphic>
                   </ToggleButton>
 
-                  <ToggleButton fx:id="tbRolAuxiliar" maxWidth="1.7976931348623157E308" maxHeight="84.0" minHeight="84.0"
-                                prefHeight="84.0" styleClass="rol-btn">
+                  <ToggleButton fx:id="tbRolAuxiliar" maxWidth="1.7976931348623157E308" maxHeight="74.0" minHeight="74.0"
+                                prefHeight="74.0" styleClass="rol-btn">
                      <graphic>
                         <VBox spacing="3.0">
                            <children>
-                              <Label style="-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #0F2A4A;"
+                              <Label style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #18181B;"
                                      text="Auxiliar de Laboratorio" />
                               <Label minHeight="-Infinity" styleClass="rol-desc"
                                      text="Solicita apartados con los datos del docente y registra la entrada y la salida"
@@ -132,9 +132,9 @@
                   </ToggleButton>
 
                   <Button fx:id="btnLoginEntrar" defaultButton="true" maxWidth="1.7976931348623157E308"
-                          style="-fx-font-size: 15px; -fx-padding: 12 18;" styleClass="btn-primario" text="Entrar" />
+                          style="-fx-padding: 10 16;" styleClass="btn-primario" text="Entrar" />
                   <Button fx:id="btnLoginVolver" maxWidth="1.7976931348623157E308" styleClass="btn-enlace"
-                          text="◀   Volver al menú" />
+                          text="Volver al menú" />
                </children>
             </VBox>
          </children>
@@ -145,9 +145,9 @@
       <!-- =================================================================== -->
       <BorderPane fx:id="panePrincipal" managed="false" visible="false">
          <left>
-            <VBox maxWidth="270.0" minWidth="240.0" prefWidth="270.0" spacing="18.0" styleClass="lateral">
+            <VBox maxWidth="238.0" minWidth="220.0" prefWidth="238.0" spacing="14.0" styleClass="lateral">
                <padding>
-                  <Insets bottom="20.0" left="18.0" right="18.0" top="26.0" />
+                  <Insets bottom="18.0" left="16.0" right="16.0" top="22.0" />
                </padding>
                <children>
                   <VBox spacing="4.0">
@@ -181,7 +181,7 @@
                   </VBox>
 
                   <Button fx:id="btnCambiarRol" maxWidth="1.7976931348623157E308" styleClass="lateral-salir"
-                          text="◀   Cambiar de rol" />
+                          text="Cambiar de rol" />
                </children>
             </VBox>
          </left>
@@ -236,9 +236,9 @@
                                                       <Label styleClass="etiqueta-campo" text="Semana" />
                                                       <HBox alignment="CENTER_LEFT" spacing="6.0">
                                                          <children>
-                                                            <Button fx:id="btnCalAnterior" text="◀" />
+                                                            <Button fx:id="btnCalAnterior" text="‹" />
                                                             <Button fx:id="btnCalHoy" text="Hoy" />
-                                                            <Button fx:id="btnCalSiguiente" text="▶" />
+                                                            <Button fx:id="btnCalSiguiente" text="›" />
                                                          </children>
                                                       </HBox>
                                                    </children>
@@ -452,8 +452,8 @@
 
                                     <HBox fx:id="boxSolAcciones" alignment="CENTER_LEFT" spacing="10.0">
                                        <children>
-                                          <Button fx:id="btnSolAprobar" styleClass="btn-exito" text="✔  Aprobar" />
-                                          <Button fx:id="btnSolRechazar" styleClass="btn-peligro" text="✖  Rechazar…" />
+                                          <Button fx:id="btnSolAprobar" styleClass="btn-exito" text="Aprobar" />
+                                          <Button fx:id="btnSolRechazar" styleClass="btn-peligro" text="Rechazar…" />
                                           <Label styleClass="texto-pequeno"
                                                  text="Seleccione una solicitud de la tabla para habilitar las acciones." />
                                        </children>

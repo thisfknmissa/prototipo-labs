@@ -100,7 +100,6 @@ public class CPrincipal {
         inicializarReportes();
 
         mostrarPantalla(vista.getPaneInicio());
-        mostrarSugerenciaF11();
     }
 
     // =========================================================================
@@ -111,8 +110,8 @@ public class CPrincipal {
         // Esquinas redondeadas en el logo institucional
         if (vista.getImgLogoInicio().getParent() instanceof StackPane interior) {
             Rectangle recorte = new Rectangle();
-            recorte.setArcWidth(36);
-            recorte.setArcHeight(36);
+            recorte.setArcWidth(16);
+            recorte.setArcHeight(16);
             recorte.widthProperty().bind(interior.widthProperty());
             recorte.heightProperty().bind(interior.heightProperty());
             interior.setClip(recorte);
@@ -261,10 +260,6 @@ public class CPrincipal {
             v.setVisible(activo);
             v.setManaged(activo);
         }
-        FadeTransition ft = new FadeTransition(Duration.millis(200), objetivo);
-        ft.setFromValue(0.0);
-        ft.setToValue(1.0);
-        ft.play();
     }
 
     // =========================================================================
@@ -441,14 +436,14 @@ public class CPrincipal {
                 alumnosSeleccionados(),
                 null);
         if (errores.isEmpty()) {
-            mostrarMensaje(vista.getLblSolResultado(), "ok", "✔ Disponible: puede enviar la solicitud.");
+            mostrarMensaje(vista.getLblSolResultado(), "ok", "Disponible: puede enviar la solicitud.");
         } else {
             mostrarConflicto(errores);
         }
     }
 
     private void mostrarConflicto(List<String> errores) {
-        StringBuilder sb = new StringBuilder("✖ No se puede apartar:\n• " + String.join("\n• ", errores));
+        StringBuilder sb = new StringBuilder("No se puede apartar:\n• " + String.join("\n• ", errores));
         LocalTime ini = vista.getCbSolInicio().getValue();
         LocalTime fin = vista.getCbSolFin().getValue();
         if (ini != null && fin != null && fin.isAfter(ini)) {
@@ -466,7 +461,7 @@ public class CPrincipal {
 
     private void enviarSolicitud() {
         if (vista.getCbSolDocente().getValue() == null) {
-            mostrarMensaje(vista.getLblSolResultado(), "error", "✖ Seleccione al docente que solicita el apartado.");
+            mostrarMensaje(vista.getLblSolResultado(), "error", "Seleccione al docente que solicita el apartado.");
             return;
         }
         try {
@@ -481,14 +476,14 @@ public class CPrincipal {
                     vista.getCbSolFin().getValue(),
                     vista.getTaSolReq().getText());
             mostrarMensaje(vista.getLblSolResultado(), "ok",
-                    "✔ Solicitud #" + s.getId() + " enviada. Queda PENDIENTE de aprobación del jefe de espacio.");
+                    "Solicitud #" + s.getId() + " enviada. Queda PENDIENTE de aprobación del jefe de espacio.");
             vista.getTfSolMateria().clear();
             vista.getTfSolGrupo().clear();
             vista.getTaSolReq().clear();
         } catch (IllegalStateException ex) {
             mostrarConflicto(List.of(ex.getMessage()));
         } catch (IllegalArgumentException ex) {
-            mostrarMensaje(vista.getLblSolResultado(), "error", "✖ " + ex.getMessage());
+            mostrarMensaje(vista.getLblSolResultado(), "error", ex.getMessage());
         }
     }
 
