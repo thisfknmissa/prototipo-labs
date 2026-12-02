@@ -1,0 +1,15 @@
+# Compilados y archivos temporales
+bin/
+target/
+*.class
+*.log
+
+# Reportes generados en ejecución
+reportes/
+
+# Sistema operativo e IDE
+.DS_Store
+Thumbs.db
+.settings/
+*.iml
+.idea/
