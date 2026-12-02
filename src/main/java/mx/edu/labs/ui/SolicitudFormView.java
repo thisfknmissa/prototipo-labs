@@ -160,6 +160,9 @@ public class SolicitudFormView {
             taReq.clear();
         } catch (IllegalArgumentException ex) {
             mostrarConflicto(List.of(ex.getMessage().split("\n")));
+        } catch (RuntimeException ex) {
+            // Errores de base de datos: se muestran en pantalla en lugar de perderse en la consola.
+            Ui.mostrar(lblResultado, "error", "✖ No se pudo guardar la solicitud: " + ex.getMessage());
         }
     }
 }

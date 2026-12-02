@@ -127,20 +127,21 @@ public class ApartadoService {
         return s;
     }
 
+    // Primero se guarda en la base de datos y después se actualiza el objeto en memoria, para que ambos no queden desfasados si falla el guardado.
     public void aprobar(Solicitud s) {
         exigirEstado(s, EstadoSolicitud.PENDIENTE);
         List<String> errores = validar(s.getEspacio(), s.getFecha(), s.getHoraInicio(), s.getHoraFin(), s.getAlumnos(), s.getId());
         if (!errores.isEmpty()) throw new IllegalArgumentException("No se puede aprobar:\n" + String.join("\n", errores));
-        s.setEstado(EstadoSolicitud.APROBADA);
         solicitudDAO.actualizarEstado(s.getId(), EstadoSolicitud.APROBADA, "");
+        s.setEstado(EstadoSolicitud.APROBADA);
     }
 
     public void rechazar(Solicitud s, String motivo) {
         exigirEstado(s, EstadoSolicitud.PENDIENTE);
         if (motivo == null || motivo.isBlank()) throw new IllegalArgumentException("El motivo del rechazo es obligatorio.");
+        solicitudDAO.actualizarEstado(s.getId(), EstadoSolicitud.RECHAZADA, motivo.trim());
         s.setMotivoRechazo(motivo.trim());
         s.setEstado(EstadoSolicitud.RECHAZADA);
-        solicitudDAO.actualizarEstado(s.getId(), EstadoSolicitud.RECHAZADA, motivo.trim());
     }
 
     /** Registro de uso: el docente no llegó al apartado aprobado; queda como "No se presentó" y el horario se libera. */
@@ -148,8 +149,8 @@ public class ApartadoService {
         exigirEstado(s, EstadoSolicitud.APROBADA);
         if (s.getUso() != null && s.getUso().getHoraEntrada() != null)
             throw new IllegalStateException("El apartado #" + s.getId() + " ya tiene entrada registrada.");
-        s.setEstado(EstadoSolicitud.NO_SE_PRESENTO);
         solicitudDAO.actualizarEstado(s.getId(), EstadoSolicitud.NO_SE_PRESENTO, "");
+        s.setEstado(EstadoSolicitud.NO_SE_PRESENTO);
     }
 
     private void exigirEstado(Solicitud s, EstadoSolicitud esperado) {

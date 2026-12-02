@@ -1,5 +1,6 @@
 package mx.edu.labs;
 
+import mx.edu.labs.db.ConexionBD;
 import mx.edu.labs.model.*;
 import mx.edu.labs.service.*;
 
@@ -17,6 +18,9 @@ public class PruebaLogica {
     }
 
     public static void main(String[] args) throws Exception {
+        // Base temporal: la prueba no toca ApartadosLabs.accdb y se puede repetir las veces que sea necesario.
+        Path temporal = Files.createTempDirectory("prueba-labs");
+        ConexionBD.setRutaPersonalizada(temporal.resolve("Prueba.accdb").toString());
         Catalogo cat = new Catalogo();
         ApartadoService ap = new ApartadoService(cat);
         DatosDemo.cargar(cat, ap);
@@ -74,6 +78,7 @@ public class PruebaLogica {
         lanza(IllegalStateException.class, () -> ap.marcarNoSePresento(n), "no se marca No se presentó si ya se realizó");
 
         System.out.println(fallos == 0 ? "\nTODAS LAS PRUEBAS PASARON" : "\nFALLOS: " + fallos);
+        ConexionBD.cerrar();
         System.exit(fallos);
     }
 }

@@ -43,13 +43,13 @@ public class SolicitudDAO {
                     continue;
                 }
 
-                Date f = rs.getDate("fecha");
-                LocalDate fecha = f != null ? f.toLocalDate() : LocalDate.now();
+                String f = rs.getString("fecha");
+                LocalDate fecha = f != null && !f.isBlank() ? LocalDate.parse(f.trim().substring(0, 10)) : LocalDate.now();
                 LocalTime ini = LocalTime.parse(rs.getString("horaInicio").trim());
                 LocalTime fin = LocalTime.parse(rs.getString("horaFin").trim());
 
-                Timestamp ts = rs.getTimestamp("creadaEn");
-                LocalDateTime creadaEn = ts != null ? ts.toLocalDateTime() : LocalDateTime.now();
+                String ts = rs.getString("creadaEn");
+                LocalDateTime creadaEn = ts != null && !ts.isBlank() ? LocalDateTime.parse(ts.trim().replace(' ', 'T')) : LocalDateTime.now();
 
                 EstadoSolicitud estado = parseEstado(rs.getString("estado"));
                 String motivo = rs.getString("motivoRechazo");
@@ -116,11 +116,11 @@ public class SolicitudDAO {
             ps.setString(4, s.getMateria());
             ps.setString(5, s.getGrupo());
             ps.setInt(6, s.getAlumnos());
-            ps.setDate(7, Date.valueOf(s.getFecha()));
+            ps.setString(7, s.getFecha().toString());
             ps.setString(8, s.getHoraInicio().toString());
             ps.setString(9, s.getHoraFin().toString());
             ps.setString(10, s.getRequerimientos() == null ? "" : s.getRequerimientos());
-            ps.setTimestamp(11, Timestamp.valueOf(s.getCreadaEn()));
+            ps.setString(11, s.getCreadaEn().toString());
             ps.setString(12, s.getEstado().name());
             ps.setString(13, s.getMotivoRechazo() == null ? "" : s.getMotivoRechazo());
             ps.executeUpdate();

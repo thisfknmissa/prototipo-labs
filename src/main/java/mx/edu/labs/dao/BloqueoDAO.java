@@ -6,7 +6,6 @@ import mx.edu.labs.model.Espacio;
 import mx.edu.labs.service.Catalogo;
 
 import java.sql.Connection;
-import java.sql.Date;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -32,8 +31,8 @@ public class BloqueoDAO {
                 if (espacio == null) {
                     continue;
                 }
-                Date f = rs.getDate("fecha");
-                LocalDate fecha = f != null ? f.toLocalDate() : LocalDate.now();
+                String f = rs.getString("fecha");
+                LocalDate fecha = f != null && !f.isBlank() ? LocalDate.parse(f.trim().substring(0, 10)) : LocalDate.now();
                 LocalTime ini = LocalTime.parse(rs.getString("horaInicio").trim());
                 LocalTime fin = LocalTime.parse(rs.getString("horaFin").trim());
                 lista.add(new Bloqueo(
@@ -72,7 +71,7 @@ public class BloqueoDAO {
              PreparedStatement ps = con.prepareStatement(sql)) {
             ps.setInt(1, b.getId());
             ps.setString(2, b.getEspacio().getId());
-            ps.setDate(3, Date.valueOf(b.getFecha()));
+            ps.setString(3, b.getFecha().toString());
             ps.setString(4, b.getHoraInicio().toString());
             ps.setString(5, b.getHoraFin().toString());
             ps.setString(6, b.getMotivo());

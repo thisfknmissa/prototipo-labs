@@ -13,3 +13,7 @@ Thumbs.db
 .settings/
 *.iml
 .idea/
+
+# Archivos auxiliares de Access/UCanAccess y respaldos automáticos de migración
+*.laccdb
+ApartadosLabs_respaldo_*.accdb
