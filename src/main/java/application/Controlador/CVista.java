@@ -24,10 +24,6 @@ import javafx.scene.layout.VBox;
 
 import java.time.LocalTime;
 
-/**
- * Controlador de vista FXML (MVC): expone los controles declarados en Vista.fxml
- * para que CPrincipal coordine eventos, tablas y modelo.
- */
 public class CVista {
 
     @FXML private StackPane rootStack;
@@ -56,7 +52,6 @@ public class CVista {
     @FXML private Label lblUsuarioRol;
     @FXML private Button btnCambiarRol;
 
-    // --- Calendario ---
     @FXML private VBox viewCalendario;
     @FXML private ComboBox<String> cbCalEdificio;
     @FXML private ComboBox<Espacio> cbCalEspacio;
@@ -67,7 +62,6 @@ public class CVista {
     @FXML private Label lblCalSemana;
     @FXML private GridPane gridCalendario;
 
-    // --- Solicitar apartado ---
     @FXML private VBox viewSolicitar;
     @FXML private ComboBox<Docente> cbSolDocente;
     @FXML private Label lblSolInfoDocente;
@@ -85,7 +79,6 @@ public class CVista {
     @FXML private Button btnSolEnviar;
     @FXML private Label lblSolResultado;
 
-    // --- Solicitudes ---
     @FXML private VBox viewSolicitudes;
     @FXML private Label lblSolSubtitulo;
     @FXML private Label lblSolTotal;
@@ -107,7 +100,6 @@ public class CVista {
     @FXML private Button btnSolAprobar;
     @FXML private Button btnSolRechazar;
 
-    // --- Registro de uso ---
     @FXML private VBox viewUso;
     @FXML private DatePicker dpUsoDia;
     @FXML private TableView<Solicitud> tblUso;
@@ -124,7 +116,6 @@ public class CVista {
     @FXML private Button btnUsoSalida;
     @FXML private Button btnUsoNoSePresento;
 
-    // --- Docentes ---
     @FXML private VBox viewDocentes;
     @FXML private TableView<Docente> tblDocentes;
     @FXML private TableColumn<Docente, String> colDocNum;
@@ -135,7 +126,6 @@ public class CVista {
     @FXML private TextField tfDocCorreo;
     @FXML private Button btnDocAgregar;
 
-    // --- Espacios y bloqueos ---
     @FXML private VBox viewEspacios;
     @FXML private TableView<Espacio> tblEspacios;
     @FXML private TableColumn<Espacio, String> colEspId;
@@ -162,7 +152,6 @@ public class CVista {
     @FXML private ComboBox<LocalTime> cbBloqFin;
     @FXML private Button btnBloqAgregar;
 
-    // --- Reportes ---
     @FXML private VBox viewReportes;
     @FXML private DatePicker dpRepDesde;
     @FXML private DatePicker dpRepHasta;

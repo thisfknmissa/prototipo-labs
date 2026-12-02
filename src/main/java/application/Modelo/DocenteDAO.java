@@ -10,9 +10,6 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Data Access Object para la entidad Docente.
- */
 public class DocenteDAO {
 
     public List<Docente> obtenerTodos() {

@@ -11,9 +11,6 @@ import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.stage.Stage;
 
-/**
- * Punto de entrada MVC (JavaFX): carga Vista.fxml, instancia MDatos y conecta CPrincipal.
- */
 public class Principal {
 
     public static class AppFX extends Application {

@@ -5,9 +5,6 @@ import java.util.Collections;
 import java.util.List;
 import java.util.function.Predicate;
 
-/**
- * Utilidad genérica para operaciones CRUD en memoria sobre listas de entidades.
- */
 public class ListCrud<T> {
     private final List<T> elementos = new ArrayList<>();
 

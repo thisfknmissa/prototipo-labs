@@ -9,9 +9,6 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.time.LocalTime;
 
-/**
- * Data Access Object para los registros de bitácora de uso de laboratorios.
- */
 public class RegistroUsoDAO {
 
     public RegistroUso obtenerPorSolicitud(int idSolicitud) {

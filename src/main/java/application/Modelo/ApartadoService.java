@@ -12,11 +12,8 @@ import java.time.*;
 import java.util.*;
 import java.util.stream.Collectors;
 
-/**
- * Lógica de negocio del apartado de espacios conectada a la base de datos Microsoft Access.
- */
 public class ApartadoService {
-    // SUPUESTO por validar en entrevista con los jefes de espacio.
+
     public static final LocalTime APERTURA = LocalTime.of(7, 0);
     public static final LocalTime CIERRE = LocalTime.of(21, 0);
 
@@ -45,7 +42,6 @@ public class ApartadoService {
         recargar();
     }
 
-    /** Recarga solicitudes y bloqueos desde la base de datos Access. */
     public synchronized void recargar() {
         solicitudes.clear();
         bloqueos.clear();
@@ -62,8 +58,6 @@ public class ApartadoService {
     public List<Solicitud> getSolicitudes() { return solicitudes; }
     public List<Bloqueo> getBloqueos() { return bloqueos; }
 
-    // ---------- Disponibilidad (CU-02) ----------
-    /** Devuelve la lista de errores/conflictos; lista vacía = disponible. */
     public List<String> validar(Espacio lab, LocalDate fecha, LocalTime ini, LocalTime fin, int alumnos, Integer excluirId) {
         List<String> e = new ArrayList<>();
         if (lab == null || fecha == null || ini == null || fin == null) {
@@ -100,7 +94,6 @@ public class ApartadoService {
         return a1.isBefore(b2) && b1.isBefore(a2);
     }
 
-    /** CU-03: propone horas de inicio libres el mismo día con la misma duración. */
     public List<LocalTime> sugerirHorarios(Espacio lab, LocalDate fecha, int alumnos, Duration dur) {
         List<LocalTime> res = new ArrayList<>();
         if (lab == null || fecha == null || dur == null || dur.isZero() || dur.isNegative()) return res;
@@ -110,7 +103,6 @@ public class ApartadoService {
         return res;
     }
 
-    // ---------- Solicitud y flujo de estados (CU-01, CU-04, CU-05) ----------
     public Solicitud solicitar(Espacio lab, Docente doc, String materia, String grupo, int alumnos,
                                LocalDate fecha, LocalTime ini, LocalTime fin, String requerimientos) {
         List<String> errores = new ArrayList<>();
@@ -128,7 +120,6 @@ public class ApartadoService {
         return s;
     }
 
-    // Primero se guarda en la base de datos y después se actualiza el objeto en memoria, para que ambos no queden desfasados si falla el guardado.
     public void aprobar(Solicitud s) {
         exigirEstado(s, EstadoSolicitud.PENDIENTE);
         List<String> errores = validar(s.getEspacio(), s.getFecha(), s.getHoraInicio(), s.getHoraFin(), s.getAlumnos(), s.getId());
@@ -145,7 +136,6 @@ public class ApartadoService {
         s.setEstado(EstadoSolicitud.RECHAZADA);
     }
 
-    /** Registro de uso: el docente no llegó al apartado aprobado; queda como "No se presentó" y el horario se libera. */
     public void marcarNoSePresento(Solicitud s) {
         exigirEstado(s, EstadoSolicitud.APROBADA);
         if (s.getUso() != null && s.getUso().getHoraEntrada() != null)
@@ -159,7 +149,6 @@ public class ApartadoService {
             throw new IllegalStateException("La solicitud #" + s.getId() + " está " + s.getEstado() + "; se esperaba " + esperado + ".");
     }
 
-    // ---------- Bloqueos (CU-08) ----------
     public Bloqueo bloquear(Espacio lab, LocalDate fecha, LocalTime ini, LocalTime fin, String motivo) {
         if (lab == null || fecha == null || ini == null || fin == null) throw new IllegalArgumentException("Complete todos los campos.");
         if (!fin.isAfter(ini)) throw new IllegalArgumentException("La hora de fin debe ser posterior a la de inicio.");
@@ -172,7 +161,6 @@ public class ApartadoService {
         return b;
     }
 
-    // ---------- Uso (CU-09) ----------
     public void registrarEntrada(Solicitud s, LocalTime hora) {
         exigirEstado(s, EstadoSolicitud.APROBADA);
         RegistroUso u = s.getUso() == null ? new RegistroUso() : s.getUso();
@@ -192,7 +180,6 @@ public class ApartadoService {
         solicitudDAO.actualizarEstado(s.getId(), EstadoSolicitud.REALIZADA, "");
     }
 
-    // ---------- Consultas (CU-06) ----------
     public List<Franja> franjas(Espacio lab, LocalDate fecha) {
         List<Franja> res = new ArrayList<>();
         for (Solicitud s : solicitudes) {
@@ -219,7 +206,6 @@ public class ApartadoService {
                 .sorted(Comparator.comparing(Solicitud::getHoraInicio)).collect(Collectors.toList());
     }
 
-    // ---------- Reportes (CU-10) ----------
     public String reporteUso(LocalDate desde, LocalDate hasta) {
         if (desde == null || hasta == null || hasta.isBefore(desde)) throw new IllegalArgumentException("Rango de fechas inválido.");
         List<Solicitud> rango = solicitudes.stream()
@@ -248,7 +234,6 @@ public class ApartadoService {
         return sb.toString();
     }
 
-    /** Guarda el reporte como nombreBase_ddMMyyyy_HHmmss.txt (mismo criterio que el proyecto base). */
     public Path exportar(String contenido, String nombreBase, Path carpeta) throws IOException {
         return Exportador.guardar(contenido, nombreBase, carpeta);
     }

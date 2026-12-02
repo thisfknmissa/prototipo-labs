@@ -59,10 +59,6 @@ import java.util.Optional;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
-/**
- * Controlador principal (MVC): coordina la navegación entre pantallas,
- * los eventos de los controles de CVista y la comunicación con el modelo MDatos.
- */
 public class CPrincipal {
     private static final Locale ES = Locale.of("es", "MX");
 
@@ -102,12 +98,8 @@ public class CPrincipal {
         mostrarPantalla(vista.getPaneInicio());
     }
 
-    // =========================================================================
-    //  Portada y Login
-    // =========================================================================
-
     private void inicializarPortadaYLogin() {
-        // Esquinas redondeadas en el logo institucional
+
         if (vista.getImgLogoInicio().getParent() instanceof StackPane interior) {
             Rectangle recorte = new Rectangle();
             recorte.setArcWidth(16);
@@ -194,10 +186,6 @@ public class CPrincipal {
         vista.getBtnNavCalendario().setSelected(true);
     }
 
-    // =========================================================================
-    //  Navegación lateral
-    // =========================================================================
-
     private void inicializarNavegacion() {
         List<ToggleButton> botones = List.of(
                 vista.getBtnNavCalendario(),
@@ -261,10 +249,6 @@ public class CPrincipal {
             v.setManaged(activo);
         }
     }
-
-    // =========================================================================
-    //  1. Calendario Semanal
-    // =========================================================================
 
     private void inicializarCalendario() {
         ApartadoService svc = datos.getApartados();
@@ -365,10 +349,6 @@ public class CPrincipal {
         l.setWrapText(true);
         return l;
     }
-
-    // =========================================================================
-    //  2. Solicitar Apartado
-    // =========================================================================
 
     private void inicializarSolicitar() {
         ApartadoService svc = datos.getApartados();
@@ -487,10 +467,6 @@ public class CPrincipal {
         }
     }
 
-    // =========================================================================
-    //  3. Solicitudes (Aprobación / Rechazo)
-    // =========================================================================
-
     private void inicializarSolicitudes() {
         vista.getCbSolFiltroEstado().getItems().add("Todos");
         vista.getCbSolFiltroEstado().getItems().addAll((Object[]) EstadoSolicitud.values());
@@ -565,10 +541,6 @@ public class CPrincipal {
         refrescarSolicitudes();
     }
 
-    // =========================================================================
-    //  4. Registro de Uso (Bitácora)
-    // =========================================================================
-
     private void inicializarUso() {
         vista.getDpUsoDia().setValue(LocalDate.now());
         vista.getDpUsoDia().valueProperty().addListener((o, a, b) -> refrescarUso());
@@ -639,10 +611,6 @@ public class CPrincipal {
         vista.getTblUso().refresh();
     }
 
-    // =========================================================================
-    //  5. Docentes
-    // =========================================================================
-
     private void inicializarDocentes() {
         configurarTabla(vista.getTblDocentes(), "Aún no hay docentes registrados.");
         asignarColumna(vista.getColDocNum(), Docente::getNumEmpleado);
@@ -671,10 +639,6 @@ public class CPrincipal {
         vista.getTblDocentes().setItems(FXCollections.observableArrayList(datos.getCatalogo().getDocentes()));
         vista.getTblDocentes().refresh();
     }
-
-    // =========================================================================
-    //  6. Espacios y Bloqueos
-    // =========================================================================
 
     private void inicializarEspacios() {
         Catalogo cat = datos.getCatalogo();
@@ -766,10 +730,6 @@ public class CPrincipal {
         if (filtrarBloq != null) filtrarBloq.run();
     }
 
-    // =========================================================================
-    //  7. Reportes
-    // =========================================================================
-
     private void inicializarReportes() {
         vista.getDpRepDesde().setValue(LocalDate.now().minusDays(7));
         vista.getDpRepHasta().setValue(LocalDate.now().plusDays(7));
@@ -788,10 +748,6 @@ public class CPrincipal {
             }
         });
     }
-
-    // =========================================================================
-    //  Helpers de UI y Diálogos
-    // =========================================================================
 
     private void evitarSinSeleccion(ToggleGroup grupo) {
         grupo.selectedToggleProperty().addListener((o, anterior, nuevo) -> {

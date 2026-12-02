@@ -14,9 +14,6 @@ import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Data Access Object para la entidad Bloqueo.
- */
 public class BloqueoDAO {
 
     public List<Bloqueo> obtenerTodos(Catalogo catalogo) {

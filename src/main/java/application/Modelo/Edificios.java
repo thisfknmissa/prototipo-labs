@@ -2,7 +2,6 @@ package application.Modelo;
 
 import java.util.List;
 
-/** Edificios (naves) donde se ubican los espacios. */
 public final class Edificios {
     private Edificios() { }
 

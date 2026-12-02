@@ -5,10 +5,6 @@ import java.sql.Connection;
 import java.sql.DatabaseMetaData;
 import java.sql.ResultSet;
 
-/**
- * Script ejecutable independiente para crear automáticamente la base de datos Microsoft Access (.accdb)
- * y la estructura de tablas relacionales.
- */
 public class GeneradorBD {
 
     public static void main(String[] args) {

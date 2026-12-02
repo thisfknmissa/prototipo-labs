@@ -1,7 +1,5 @@
 package application;
 
-import application.Modelo.ConexionBD;
-import application.Modelo.*;
 import application.Modelo.*;
 
 import java.nio.file.Files;
@@ -9,7 +7,6 @@ import java.nio.file.Path;
 import java.time.*;
 import java.util.List;
 
-/** Verificaciones de la lógica del apartado de espacios (no requiere JavaFX). Ejecutar su método main. */
 public class PruebaLogica {
     static int fallos = 0;
     static void ok(boolean c, String m) { System.out.println((c ? "OK    " : "FALLA ") + m); if (!c) fallos++; }
@@ -18,7 +15,7 @@ public class PruebaLogica {
     }
 
     public static void main(String[] args) throws Exception {
-        // Base temporal: la prueba no toca ApartadosLabs.accdb y se puede repetir las veces que sea necesario.
+
         Path temporal = Files.createTempDirectory("prueba-labs");
         ConexionBD.setRutaPersonalizada(temporal.resolve("Prueba.accdb").toString());
         Catalogo cat = new Catalogo();

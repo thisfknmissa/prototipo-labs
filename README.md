@@ -14,15 +14,15 @@ El docente **no usa el sistema**: sus datos (núm. de empleado, nombre, correo) 
 ## Base de datos
 - `Solicitudes` y `Bloqueos` guardan `fecha` (y `creadaEn`) como **texto ISO** (`2026-12-01`). Con UCanAccess 5.0.1 + JDK 21, cualquier UPDATE sobre una tabla con columnas DATE/TIMESTAMP falla (`LocalDateTime cannot be cast to Number`), así que aprobar o rechazar no se guardaba.
 - Si se abre una base con el esquema anterior, se migra sola: conserva todos los datos y deja el archivo viejo como `ApartadosLabs_respaldo_AAAAMMDD_HHmmss.accdb`.
-- `crear_base_datos.bat` (o `mx.edu.labs.db.GeneradorBD`) crea/verifica las tablas sin abrir la interfaz.
+- `crear_base_datos.bat` (o `application.Modelo.GeneradorBD`) crea/verifica las tablas sin abrir la interfaz.
 
 ## Ejecutar (Eclipse, sin Maven)
-Ejecutar `mx.edu.labs.ui.Main`: abre un menú principal (Ingresar, ¿Cómo funciona?, Pantalla completa, Salir) y de ahí se entra al login por rol. La hoja de estilos `estilos.css` está en el mismo paquete que `Ui.java` (`mx/edu/labs/ui`).
+Ejecutar `application.Principal` (o abrir `ejecutar_app.bat`): abre la aplicación principal con el menú y el acceso por rol. La hoja de estilos `estilos.css` y la vista `Vista.fxml` están en `src/main/java/application/Vista`.
 Si falla por no encontrarla: clic derecho al proyecto > Refresh (F5) y Project > Clean.
 
 ## Flujo sugerido para la demostración
 Auxiliar > Solicitar apartado (elegir docente) en Laboratorio de Física hoy 10:00-12:00 (detecta traslape y sugiere horarios) > enviar uno válido > Jefe > Solicitudes > Aprobar > Registro de uso > Reportes.
 
 ## Estructura
-- `model/` entidades · `service/` reglas de negocio (sin JavaFX) · `ui/` pantallas (`Shell` = marco con menú lateral, `Ui` = utilidades de estilo)
-- `src/test/java/mx/edu/labs/PruebaLogica.java`: verificaciones de la lógica (ejecute su `main`; no requiere JavaFX; usa una base temporal y no modifica `ApartadosLabs.accdb`)
+- `application/` (`Principal.java`) · `application/Modelo/` (entidades, DAOs, reglas de negocio y conexión Access) · `application/Controlador/` (`CPrincipal`, `CVista`) · `application/Vista/` (`Vista.fxml`, `estilos.css`) · `application/Librerias/` (`Franja`, `ListCrud`)
+- `src/test/java/application/PruebaLogica.java`: verificaciones de la lógica (ejecute su `main`; no requiere JavaFX; usa una base temporal y no modifica `ApartadosLabs.accdb`)

@@ -11,9 +11,6 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Data Access Object para la entidad Espacio (laboratorios, salones, otros).
- */
 public class EspacioDAO {
 
     public List<Espacio> obtenerTodos() {

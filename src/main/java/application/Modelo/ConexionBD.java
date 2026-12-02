@@ -14,15 +14,11 @@ import java.sql.Types;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Gestión de la conexión a la base de datos Microsoft Access (.accdb)
- * utilizando la biblioteca UCanAccess.
- */
 public final class ConexionBD {
     private static final String NOMBRE_BD = "ApartadosLabs.accdb";
     private static String rutaPersonalizada = null;
     private static Connection conexion = null;
-    /** Envoltorio de la conexión compartida: ignora close() para que los DAO (try-with-resources) no la cierren. */
+
     private static Connection conexionCompartida = null;
 
     static {
@@ -35,7 +31,6 @@ public final class ConexionBD {
 
     private ConexionBD() { }
 
-    /** Permite establecer una ruta personalizada al archivo .accdb si se requiere. */
     public static void setRutaPersonalizada(String ruta) {
         if (conexion != null) {
             cerrar();
@@ -44,7 +39,6 @@ public final class ConexionBD {
         migracionRevisada = false;
     }
 
-    /** Obtiene la ruta física del archivo .accdb buscando en el directorio de trabajo y en carpetas conocidas del proyecto. */
     public static String getRutaBD() {
         if (rutaPersonalizada != null && !rutaPersonalizada.isBlank()) {
             return new File(rutaPersonalizada).getAbsolutePath();
@@ -69,10 +63,6 @@ public final class ConexionBD {
         return actual.getAbsolutePath();
     }
 
-    /**
-     * Retorna una conexión activa a la base de datos Access.
-     * Si el archivo .accdb no existe, UCanAccess lo creará automáticamente con newDatabaseVersion=V2010.
-     */
     public static synchronized Connection getConnection() throws SQLException {
         if (conexion != null && !conexion.isClosed()) {
             return conexionCompartida;
@@ -85,10 +75,6 @@ public final class ConexionBD {
         return conexionCompartida;
     }
 
-    /**
-     * Los DAO abren la conexión con try-with-resources; sin este envoltorio cada consulta cerraba la conexión
-     * compartida y la siguiente tenía que volver a cargar toda la base .accdb. La conexión real solo se cierra con cerrar().
-     */
     private static Connection envolverSinCierre(Connection real) {
         return (Connection) Proxy.newProxyInstance(Connection.class.getClassLoader(), new Class<?>[] {Connection.class},
                 (proxy, metodo, args) -> {
@@ -103,9 +89,6 @@ public final class ConexionBD {
                 });
     }
 
-    /**
-     * Verifica la existencia de las tablas del sistema y las crea automáticamente si aún no existen.
-     */
     public static synchronized void inicializarTablas() {
         migrarFechasATexto();
         try (Connection con = getConnection();
@@ -184,17 +167,8 @@ public final class ConexionBD {
         }
     }
 
-
-    /**
-     * UCanAccess 5.0.1 + Jackcess 3.0.1 (JDK 21) falla en cualquier UPDATE/DELETE sobre una tabla con columnas de fecha
-     * ("LocalDateTime cannot be cast to Number"), por lo que aprobar o rechazar solicitudes nunca se guardaba.
-     * Por eso Solicitudes y Bloqueos guardan fecha y creadaEn como texto ISO. Si el .accdb ya existía con el esquema
-     * anterior (DATE/TIMESTAMP), se leen sus datos, el archivo viejo se conserva como respaldo
-     * (ApartadosLabs_respaldo_AAAAMMDD_HHmmss.accdb) y se crea uno nuevo con los mismos datos.
-     */
     private static void migrarFechasATexto() {
-        // Solo se revisa una vez por ruta y antes de abrir la conexión compartida (UCanAccess guarda en caché
-        // la base en memoria por ruta; si ya estuviera abierta, no se podría reemplazar el archivo).
+
         if (migracionRevisada || conexion != null) {
             return;
         }
@@ -319,7 +293,6 @@ public final class ConexionBD {
         return false;
     }
 
-    /** Cierra la conexión si está abierta. */
     public static synchronized void cerrar() {
         if (conexion != null) {
             try {
@@ -333,7 +306,6 @@ public final class ConexionBD {
         }
     }
 
-    /** Comprueba si la base de datos responde correctamente. */
     public static boolean probarConexion() {
         try (Connection con = getConnection()) {
             return con != null && !con.isClosed();

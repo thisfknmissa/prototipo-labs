@@ -15,9 +15,6 @@ import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Data Access Object para la entidad Solicitud de apartado.
- */
 public class SolicitudDAO {
 
     public List<Solicitud> obtenerTodos(Catalogo catalogo) {

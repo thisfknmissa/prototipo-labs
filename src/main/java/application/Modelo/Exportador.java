@@ -6,7 +6,6 @@ import java.nio.file.Path;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
-/** Guarda reportes como nombreBase_ddMMyyyy_HHmmss.txt (mismo criterio que el proyecto base de punto de venta). */
 public final class Exportador {
     private Exportador() { }
     public static Path guardar(String contenido, String nombreBase, Path carpeta) throws IOException {

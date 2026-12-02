@@ -1,6 +1,5 @@
 package application.Modelo;
 
-/** Espacio físico apartable: laboratorio, salón u otro (auditorio, sala de juntas, etc.). */
 public class Espacio {
     private final String id;
     private final TipoEspacio tipo;

@@ -1,9 +1,5 @@
 package application.Modelo;
 
-/**
- * Fachada principal del Modelo (MVC): centraliza la inicialización de Access,
- * catálogos, servicio de apartados y cierre limpio de la conexión.
- */
 public class MDatos {
     private final Catalogo catalogo;
     private final ApartadoService apartados;

@@ -11,9 +11,6 @@ import application.Modelo.TipoEspacio;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Catálogos de espacios y docentes con persistencia directa en base de datos Microsoft Access.
- */
 public class Catalogo {
     private final EspacioDAO espacioDAO;
     private final DocenteDAO docenteDAO;
@@ -31,7 +28,6 @@ public class Catalogo {
         recargar();
     }
 
-    /** Recarga los datos desde la base de datos de Access a la memoria de la aplicación. */
     public synchronized void recargar() {
         espacios.clear();
         docentes.clear();
