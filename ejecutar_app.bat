@@ -17,5 +17,5 @@ if not exist "bin" (
   pause
   exit /b 1
 )
-java --module-path "%FX_PATH%;lib" --add-modules javafx.controls,java.sql -cp "bin;lib\*" mx.edu.labs.ui.Main
+java --module-path "%FX_PATH%;lib" --add-modules javafx.controls,javafx.fxml,java.sql -cp "bin;lib\*" application.Principal
 pause

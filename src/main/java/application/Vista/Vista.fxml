@@ -1,0 +1,792 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Spinner?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleButton?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<StackPane fx:id="rootStack" prefHeight="800.0" prefWidth="1280.0" stylesheets="@estilos.css"
+           xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="application.Controlador.CVista">
+   <children>
+
+      <!-- =================================================================== -->
+      <!-- 1. PANTALLA DE INICIO (PORTADA)                                     -->
+      <!-- =================================================================== -->
+      <StackPane fx:id="paneInicio" styleClass="fondo-inicio">
+         <children>
+            <VBox alignment="CENTER" maxHeight="-Infinity" maxWidth="640.0" spacing="22.0">
+               <padding>
+                  <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+               </padding>
+               <children>
+                  <StackPane maxHeight="-Infinity" maxWidth="-Infinity"
+                             style="-fx-background-color: white; -fx-background-radius: 18; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.30), 22, 0, 0, 8);">
+                     <padding>
+                        <Insets bottom="6.0" left="6.0" right="6.0" top="6.0" />
+                     </padding>
+                     <children>
+                        <ImageView fx:id="imgLogoInicio" fitWidth="220.0" pickOnBounds="true" preserveRatio="true" smooth="true">
+                           <image>
+                              <Image url="@logo-fi.png" />
+                           </image>
+                        </ImageView>
+                     </children>
+                  </StackPane>
+
+                  <Label styleClass="inicio-titulo" text="Apartado de espacios" />
+                  <Label alignment="CENTER" styleClass="inicio-sub"
+                         text="Laboratorios, salones y otros espacios  ·  Facultad de Ingeniería"
+                         textAlignment="CENTER" wrapText="true" />
+
+                  <VBox maxHeight="-Infinity" maxWidth="400.0" minWidth="340.0" prefWidth="400.0"
+                        spacing="12.0" styleClass="acceso-tarjeta">
+                     <children>
+                        <Button fx:id="btnInicioIngresar" defaultButton="true" maxWidth="1.7976931348623157E308"
+                                style="-fx-font-size: 15px; -fx-padding: 12 18;" styleClass="btn-primario"
+                                text="Ingresar al sistema" />
+                        <Button fx:id="btnInicioAyuda" maxWidth="1.7976931348623157E308" text="¿Cómo funciona?" />
+                        <Button fx:id="btnInicioSalir" maxWidth="1.7976931348623157E308" styleClass="btn-peligro" text="Salir" />
+                     </children>
+                  </VBox>
+               </children>
+            </VBox>
+
+            <Label styleClass="inicio-pie"
+                   text="Base de datos persistente Microsoft Access (.accdb) conectada vía UCanAccess."
+                   StackPane.alignment="BOTTOM_CENTER">
+               <StackPane.margin>
+                  <Insets bottom="20.0" />
+               </StackPane.margin>
+            </Label>
+
+            <Label fx:id="lblSugerencia" managed="false" mouseTransparent="true" opacity="0.0"
+                   styleClass="sugerencia"
+                   text="Sugerencia:  presione F11 para usar el programa en pantalla completa (Esc para salir de ella)."
+                   visible="false" wrapText="true" StackPane.alignment="TOP_CENTER">
+               <StackPane.margin>
+                  <Insets left="30.0" right="30.0" top="26.0" />
+               </StackPane.margin>
+            </Label>
+         </children>
+      </StackPane>
+
+      <!-- =================================================================== -->
+      <!-- 2. PANTALLA DE ACCESO / SELECCIÓN DE ROL                            -->
+      <!-- =================================================================== -->
+      <StackPane fx:id="paneLogin" managed="false" styleClass="fondo-acceso" visible="false">
+         <padding>
+            <Insets bottom="30.0" left="30.0" right="30.0" top="30.0" />
+         </padding>
+         <children>
+            <VBox maxHeight="-Infinity" maxWidth="540.0" minWidth="420.0" spacing="18.0" styleClass="acceso-tarjeta">
+               <children>
+                  <Label styleClass="acceso-titulo" text="Apartado de espacios" />
+                  <Label styleClass="subtitulo-pagina" text="Elija con qué rol desea ingresar." wrapText="true" />
+
+                  <ToggleButton fx:id="tbRolJefe" maxWidth="1.7976931348623157E308" maxHeight="84.0" minHeight="84.0"
+                                prefHeight="84.0" selected="true" styleClass="rol-btn">
+                     <graphic>
+                        <VBox spacing="3.0">
+                           <children>
+                              <Label style="-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #0F2A4A;"
+                                     text="Jefe de Laboratorio" />
+                              <Label minHeight="-Infinity" styleClass="rol-desc"
+                                     text="Se encarga de todo el sistema: aprueba solicitudes, administra espacios, docentes y reportes"
+                                     wrapText="true" />
+                           </children>
+                        </VBox>
+                     </graphic>
+                  </ToggleButton>
+
+                  <ToggleButton fx:id="tbRolAuxiliar" maxWidth="1.7976931348623157E308" maxHeight="84.0" minHeight="84.0"
+                                prefHeight="84.0" styleClass="rol-btn">
+                     <graphic>
+                        <VBox spacing="3.0">
+                           <children>
+                              <Label style="-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #0F2A4A;"
+                                     text="Auxiliar de Laboratorio" />
+                              <Label minHeight="-Infinity" styleClass="rol-desc"
+                                     text="Solicita apartados con los datos del docente y registra la entrada y la salida"
+                                     wrapText="true" />
+                           </children>
+                        </VBox>
+                     </graphic>
+                  </ToggleButton>
+
+                  <Button fx:id="btnLoginEntrar" defaultButton="true" maxWidth="1.7976931348623157E308"
+                          style="-fx-font-size: 15px; -fx-padding: 12 18;" styleClass="btn-primario" text="Entrar" />
+                  <Button fx:id="btnLoginVolver" maxWidth="1.7976931348623157E308" styleClass="btn-enlace"
+                          text="◀   Volver al menú" />
+               </children>
+            </VBox>
+         </children>
+      </StackPane>
+
+      <!-- =================================================================== -->
+      <!-- 3. SHELL PRINCIPAL DE LA APLICACIÓN                                 -->
+      <!-- =================================================================== -->
+      <BorderPane fx:id="panePrincipal" managed="false" visible="false">
+         <left>
+            <VBox maxWidth="270.0" minWidth="240.0" prefWidth="270.0" spacing="18.0" styleClass="lateral">
+               <padding>
+                  <Insets bottom="20.0" left="18.0" right="18.0" top="26.0" />
+               </padding>
+               <children>
+                  <VBox spacing="4.0">
+                     <children>
+                        <Label styleClass="lateral-marca" text="FACULTAD DE INGENIERÍA" />
+                        <Label styleClass="lateral-modulo" text="Apartado de espacios" wrapText="true" />
+                     </children>
+                  </VBox>
+
+                  <Region styleClass="lateral-separador" />
+
+                  <VBox fx:id="navBox" spacing="6.0">
+                     <children>
+                        <ToggleButton fx:id="btnNavCalendario" maxWidth="1.7976931348623157E308" styleClass="nav-btn" text="Calendario" />
+                        <ToggleButton fx:id="btnNavSolicitar" maxWidth="1.7976931348623157E308" styleClass="nav-btn" text="Solicitar apartado" />
+                        <ToggleButton fx:id="btnNavSolicitudes" maxWidth="1.7976931348623157E308" styleClass="nav-btn" text="Solicitudes" />
+                        <ToggleButton fx:id="btnNavUso" maxWidth="1.7976931348623157E308" styleClass="nav-btn" text="Registro de uso" />
+                        <ToggleButton fx:id="btnNavDocentes" maxWidth="1.7976931348623157E308" styleClass="nav-btn" text="Docentes" />
+                        <ToggleButton fx:id="btnNavEspacios" maxWidth="1.7976931348623157E308" styleClass="nav-btn" text="Espacios y bloqueos" />
+                        <ToggleButton fx:id="btnNavReportes" maxWidth="1.7976931348623157E308" styleClass="nav-btn" text="Reportes" />
+                     </children>
+                  </VBox>
+
+                  <Region VBox.vgrow="ALWAYS" />
+
+                  <VBox spacing="2.0" styleClass="usuario-chip">
+                     <children>
+                        <Label fx:id="lblUsuarioNombre" styleClass="usuario-nombre" text="Usuario" wrapText="true" />
+                        <Label fx:id="lblUsuarioRol" styleClass="usuario-rol" text="Acceso simulado" wrapText="true" />
+                     </children>
+                  </VBox>
+
+                  <Button fx:id="btnCambiarRol" maxWidth="1.7976931348623157E308" styleClass="lateral-salir"
+                          text="◀   Cambiar de rol" />
+               </children>
+            </VBox>
+         </left>
+
+         <center>
+            <StackPane styleClass="contenido">
+               <children>
+                  <ScrollPane fitToHeight="true" fitToWidth="true" hbarPolicy="AS_NEEDED" vbarPolicy="AS_NEEDED">
+                     <content>
+                        <StackPane>
+                           <children>
+
+                              <!-- ====== VISTA: CALENDARIO SEMANAL ====== -->
+                              <VBox fx:id="viewCalendario" spacing="18.0">
+                                 <padding>
+                                    <Insets bottom="28.0" left="34.0" right="34.0" top="28.0" />
+                                 </padding>
+                                 <children>
+                                    <VBox spacing="3.0">
+                                       <children>
+                                          <Label styleClass="titulo-pagina" text="Calendario semanal" />
+                                          <Label styleClass="subtitulo-pagina"
+                                                 text="Consulte la disponibilidad de cada espacio. Cada franja ocupada muestra quién la reservó."
+                                                 wrapText="true" />
+                                       </children>
+                                    </VBox>
+
+                                    <VBox spacing="14.0" styleClass="tarjeta">
+                                       <children>
+                                          <HBox alignment="BOTTOM_LEFT" spacing="18.0">
+                                             <children>
+                                                <VBox spacing="5.0">
+                                                   <children>
+                                                      <Label styleClass="etiqueta-campo" text="Edificio" />
+                                                      <ComboBox fx:id="cbCalEdificio" maxWidth="1.7976931348623157E308" prefWidth="190.0" />
+                                                   </children>
+                                                </VBox>
+                                                <VBox spacing="5.0">
+                                                   <children>
+                                                      <Label styleClass="etiqueta-campo" text="Espacio" />
+                                                      <ComboBox fx:id="cbCalEspacio" maxWidth="1.7976931348623157E308" prefWidth="300.0" />
+                                                   </children>
+                                                </VBox>
+                                                <VBox spacing="5.0">
+                                                   <children>
+                                                      <Label styleClass="etiqueta-campo" text="Semana de" />
+                                                      <DatePicker fx:id="dpCalFecha" prefWidth="170.0" />
+                                                   </children>
+                                                </VBox>
+                                                <VBox spacing="5.0">
+                                                   <children>
+                                                      <Label styleClass="etiqueta-campo" text="Semana" />
+                                                      <HBox alignment="CENTER_LEFT" spacing="6.0">
+                                                         <children>
+                                                            <Button fx:id="btnCalAnterior" text="◀" />
+                                                            <Button fx:id="btnCalHoy" text="Hoy" />
+                                                            <Button fx:id="btnCalSiguiente" text="▶" />
+                                                         </children>
+                                                      </HBox>
+                                                   </children>
+                                                </VBox>
+                                                <Region HBox.hgrow="ALWAYS" />
+                                                <HBox alignment="CENTER_RIGHT" spacing="16.0">
+                                                   <children>
+                                                      <HBox alignment="CENTER_LEFT" spacing="6.0">
+                                                         <children>
+                                                            <Label styleClass="leyenda-punto, cal-aprobada" />
+                                                            <Label styleClass="texto-pequeno" text="Aprobado" />
+                                                         </children>
+                                                      </HBox>
+                                                      <HBox alignment="CENTER_LEFT" spacing="6.0">
+                                                         <children>
+                                                            <Label styleClass="leyenda-punto, cal-pendiente" />
+                                                            <Label styleClass="texto-pequeno" text="Pendiente" />
+                                                         </children>
+                                                      </HBox>
+                                                      <HBox alignment="CENTER_LEFT" spacing="6.0">
+                                                         <children>
+                                                            <Label styleClass="leyenda-punto, cal-bloqueo" />
+                                                            <Label styleClass="texto-pequeno" text="Bloqueado" />
+                                                         </children>
+                                                      </HBox>
+                                                      <HBox alignment="CENTER_LEFT" spacing="6.0">
+                                                         <children>
+                                                            <Label styleClass="leyenda-punto, cal-celda" />
+                                                            <Label styleClass="texto-pequeno" text="Libre" />
+                                                         </children>
+                                                      </HBox>
+                                                   </children>
+                                                </HBox>
+                                             </children>
+                                          </HBox>
+                                       </children>
+                                    </VBox>
+
+                                    <Label fx:id="lblCalSemana" styleClass="titulo-seccion" text="Semana" />
+                                    <GridPane fx:id="gridCalendario" hgap="1.0" styleClass="cal-contenedor" vgap="1.0" VBox.vgrow="ALWAYS" />
+                                 </children>
+                              </VBox>
+
+                              <!-- ====== VISTA: SOLICITAR APARTADO ====== -->
+                              <VBox fx:id="viewSolicitar" managed="false" spacing="18.0" visible="false">
+                                 <padding>
+                                    <Insets bottom="28.0" left="34.0" right="34.0" top="28.0" />
+                                 </padding>
+                                 <children>
+                                    <VBox spacing="3.0">
+                                       <children>
+                                          <Label styleClass="titulo-pagina" text="Solicitar apartado de espacio" />
+                                          <Label styleClass="subtitulo-pagina"
+                                                 text="Elija al docente: sus datos se toman del registro de docentes. Verifique la disponibilidad antes de enviar; el jefe de laboratorio aprobará la solicitud."
+                                                 wrapText="true" />
+                                       </children>
+                                    </VBox>
+
+                                    <VBox maxWidth="1100.0" spacing="14.0" styleClass="tarjeta">
+                                       <children>
+                                          <Label styleClass="titulo-seccion" text="Datos del apartado" />
+                                          <GridPane hgap="18.0" vgap="16.0">
+                                             <columnConstraints>
+                                                <ColumnConstraints hgrow="ALWAYS" percentWidth="33.33" />
+                                                <ColumnConstraints hgrow="ALWAYS" percentWidth="33.33" />
+                                                <ColumnConstraints hgrow="ALWAYS" percentWidth="33.34" />
+                                             </columnConstraints>
+                                             <children>
+                                                <VBox spacing="5.0" GridPane.columnIndex="0" GridPane.columnSpan="3" GridPane.rowIndex="0">
+                                                   <children>
+                                                      <Label styleClass="etiqueta-campo" text="Docente que solicita el apartado" />
+                                                      <ComboBox fx:id="cbSolDocente" maxWidth="1.7976931348623157E308" />
+                                                      <Label fx:id="lblSolInfoDocente" styleClass="texto-pequeno" wrapText="true" />
+                                                   </children>
+                                                </VBox>
+
+                                                <VBox spacing="5.0" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                                                   <children>
+                                                      <Label styleClass="etiqueta-campo" text="Edificio" />
+                                                      <ComboBox fx:id="cbSolEdificio" maxWidth="1.7976931348623157E308" />
+                                                   </children>
+                                                </VBox>
+
+                                                <VBox spacing="5.0" GridPane.columnIndex="1" GridPane.columnSpan="2" GridPane.rowIndex="1">
+                                                   <children>
+                                                      <Label styleClass="etiqueta-campo" text="Espacio" />
+                                                      <ComboBox fx:id="cbSolEspacio" maxWidth="1.7976931348623157E308" />
+                                                      <Label fx:id="lblSolInfoEspacio" styleClass="texto-pequeno" wrapText="true" />
+                                                   </children>
+                                                </VBox>
+
+                                                <VBox spacing="5.0" GridPane.columnIndex="0" GridPane.rowIndex="2">
+                                                   <children>
+                                                      <Label styleClass="etiqueta-campo" text="Fecha" />
+                                                      <DatePicker fx:id="dpSolFecha" maxWidth="1.7976931348623157E308" />
+                                                   </children>
+                                                </VBox>
+                                                <VBox spacing="5.0" GridPane.columnIndex="1" GridPane.rowIndex="2">
+                                                   <children>
+                                                      <Label styleClass="etiqueta-campo" text="Hora de inicio" />
+                                                      <ComboBox fx:id="cbSolInicio" maxWidth="1.7976931348623157E308" />
+                                                   </children>
+                                                </VBox>
+                                                <VBox spacing="5.0" GridPane.columnIndex="2" GridPane.rowIndex="2">
+                                                   <children>
+                                                      <Label styleClass="etiqueta-campo" text="Hora de fin" />
+                                                      <ComboBox fx:id="cbSolFin" maxWidth="1.7976931348623157E308" />
+                                                   </children>
+                                                </VBox>
+
+                                                <VBox spacing="5.0" GridPane.columnIndex="0" GridPane.rowIndex="3">
+                                                   <children>
+                                                      <Label styleClass="etiqueta-campo" text="Número de alumnos" />
+                                                      <Spinner fx:id="spSolAlumnos" editable="true" maxWidth="1.7976931348623157E308" />
+                                                   </children>
+                                                </VBox>
+                                                <VBox spacing="5.0" GridPane.columnIndex="1" GridPane.rowIndex="3">
+                                                   <children>
+                                                      <Label styleClass="etiqueta-campo" text="Materia" />
+                                                      <TextField fx:id="tfSolMateria" promptText="Ej. Programación Orientada a Objetos" />
+                                                   </children>
+                                                </VBox>
+                                                <VBox spacing="5.0" GridPane.columnIndex="2" GridPane.rowIndex="3">
+                                                   <children>
+                                                      <Label styleClass="etiqueta-campo" text="Grupo" />
+                                                      <TextField fx:id="tfSolGrupo" promptText="Ej. 3A" />
+                                                   </children>
+                                                </VBox>
+
+                                                <VBox spacing="5.0" GridPane.columnIndex="0" GridPane.columnSpan="3" GridPane.rowIndex="4">
+                                                   <children>
+                                                      <Label styleClass="etiqueta-campo" text="Requerimientos" />
+                                                      <TextArea fx:id="taSolReq" prefRowCount="3"
+                                                                promptText="Software o equipo necesario (opcional)" />
+                                                   </children>
+                                                </VBox>
+                                             </children>
+                                          </GridPane>
+
+                                          <HBox alignment="CENTER_LEFT" spacing="10.0">
+                                             <children>
+                                                <Button fx:id="btnSolVerificar" text="Verificar disponibilidad" />
+                                                <Button fx:id="btnSolEnviar" styleClass="btn-primario" text="Enviar solicitud" />
+                                             </children>
+                                          </HBox>
+                                       </children>
+                                    </VBox>
+
+                                    <Label fx:id="lblSolResultado" managed="false" maxWidth="1100.0" visible="false" wrapText="true" />
+                                 </children>
+                              </VBox>
+
+                              <!-- ====== VISTA: SOLICITUDES ====== -->
+                              <VBox fx:id="viewSolicitudes" managed="false" spacing="18.0" visible="false">
+                                 <padding>
+                                    <Insets bottom="28.0" left="34.0" right="34.0" top="28.0" />
+                                 </padding>
+                                 <children>
+                                    <VBox spacing="3.0">
+                                       <children>
+                                          <Label styleClass="titulo-pagina" text="Solicitudes de apartado" />
+                                          <Label fx:id="lblSolSubtitulo" styleClass="subtitulo-pagina"
+                                                 text="Revise, apruebe o rechace las solicitudes de los docentes." wrapText="true" />
+                                       </children>
+                                    </VBox>
+
+                                    <HBox alignment="BOTTOM_LEFT" spacing="14.0">
+                                       <children>
+                                          <VBox minWidth="150.0" spacing="2.0" styleClass="stat">
+                                             <children>
+                                                <Label fx:id="lblSolTotal" styleClass="stat-valor" text="0" />
+                                                <Label styleClass="stat-texto" text="TOTAL" />
+                                             </children>
+                                          </VBox>
+                                          <VBox minWidth="150.0" spacing="2.0" styleClass="stat">
+                                             <children>
+                                                <Label fx:id="lblSolPendientes" styleClass="stat-valor" text="0" />
+                                                <Label styleClass="stat-texto" text="PENDIENTES" />
+                                             </children>
+                                          </VBox>
+                                          <VBox minWidth="150.0" spacing="2.0" styleClass="stat">
+                                             <children>
+                                                <Label fx:id="lblSolAprobadas" styleClass="stat-valor" text="0" />
+                                                <Label styleClass="stat-texto" text="APROBADAS" />
+                                             </children>
+                                          </VBox>
+                                          <Region HBox.hgrow="ALWAYS" />
+                                          <VBox spacing="5.0">
+                                             <children>
+                                                <Label styleClass="etiqueta-campo" text="Filtrar por estado" />
+                                                <ComboBox fx:id="cbSolFiltroEstado" maxWidth="1.7976931348623157E308" />
+                                             </children>
+                                          </VBox>
+                                       </children>
+                                    </HBox>
+
+                                    <TableView fx:id="tblSolicitudes" prefHeight="360.0" VBox.vgrow="ALWAYS">
+                                       <columns>
+                                          <TableColumn fx:id="colSolId" prefWidth="40.0" text="#" />
+                                          <TableColumn fx:id="colSolEspacio" prefWidth="150.0" text="Espacio" />
+                                          <TableColumn fx:id="colSolDocente" prefWidth="150.0" text="Docente" />
+                                          <TableColumn fx:id="colSolMateria" prefWidth="170.0" text="Materia" />
+                                          <TableColumn fx:id="colSolGrupo" prefWidth="55.0" text="Grupo" />
+                                          <TableColumn fx:id="colSolAlumnos" prefWidth="65.0" text="Alumnos" />
+                                          <TableColumn fx:id="colSolFecha" prefWidth="90.0" text="Fecha" />
+                                          <TableColumn fx:id="colSolHorario" prefWidth="100.0" text="Horario" />
+                                          <TableColumn fx:id="colSolEstado" prefWidth="100.0" text="Estado" />
+                                          <TableColumn fx:id="colSolMotivo" prefWidth="160.0" text="Motivo de rechazo" />
+                                       </columns>
+                                    </TableView>
+
+                                    <HBox fx:id="boxSolAcciones" alignment="CENTER_LEFT" spacing="10.0">
+                                       <children>
+                                          <Button fx:id="btnSolAprobar" styleClass="btn-exito" text="✔  Aprobar" />
+                                          <Button fx:id="btnSolRechazar" styleClass="btn-peligro" text="✖  Rechazar…" />
+                                          <Label styleClass="texto-pequeno"
+                                                 text="Seleccione una solicitud de la tabla para habilitar las acciones." />
+                                       </children>
+                                    </HBox>
+                                 </children>
+                              </VBox>
+
+                              <!-- ====== VISTA: REGISTRO DE USO ====== -->
+                              <VBox fx:id="viewUso" managed="false" spacing="18.0" visible="false">
+                                 <padding>
+                                    <Insets bottom="28.0" left="34.0" right="34.0" top="28.0" />
+                                 </padding>
+                                 <children>
+                                    <VBox spacing="3.0">
+                                       <children>
+                                          <Label styleClass="titulo-pagina" text="Registro de uso (bitácora)" />
+                                          <Label styleClass="subtitulo-pagina"
+                                                 text="Anote la hora real de entrada y salida de cada apartado aprobado, o marque que el docente no se presentó."
+                                                 wrapText="true" />
+                                       </children>
+                                    </VBox>
+
+                                    <VBox spacing="14.0" styleClass="tarjeta">
+                                       <children>
+                                          <VBox spacing="5.0">
+                                             <children>
+                                                <Label styleClass="etiqueta-campo" text="Día" />
+                                                <DatePicker fx:id="dpUsoDia" prefWidth="190.0" />
+                                             </children>
+                                          </VBox>
+                                       </children>
+                                    </VBox>
+
+                                    <TableView fx:id="tblUso" prefHeight="360.0" VBox.vgrow="ALWAYS">
+                                       <columns>
+                                          <TableColumn fx:id="colUsoId" prefWidth="40.0" text="#" />
+                                          <TableColumn fx:id="colUsoEspacio" prefWidth="150.0" text="Espacio" />
+                                          <TableColumn fx:id="colUsoDocente" prefWidth="150.0" text="Docente" />
+                                          <TableColumn fx:id="colUsoMateria" prefWidth="170.0" text="Materia" />
+                                          <TableColumn fx:id="colUsoHorario" prefWidth="100.0" text="Horario" />
+                                          <TableColumn fx:id="colUsoEntrada" prefWidth="70.0" text="Entrada" />
+                                          <TableColumn fx:id="colUsoSalida" prefWidth="70.0" text="Salida" />
+                                          <TableColumn fx:id="colUsoEstado" prefWidth="115.0" text="Estado" />
+                                          <TableColumn fx:id="colUsoObs" prefWidth="170.0" text="Observaciones" />
+                                       </columns>
+                                    </TableView>
+
+                                    <HBox alignment="CENTER_LEFT" spacing="10.0">
+                                       <children>
+                                          <Button fx:id="btnUsoEntrada" styleClass="btn-exito" text="Registrar entrada (ahora)" />
+                                          <Button fx:id="btnUsoSalida" styleClass="btn-primario" text="Registrar salida (ahora)…" />
+                                          <Button fx:id="btnUsoNoSePresento" styleClass="btn-peligro" text="No se presentó" />
+                                          <Label styleClass="texto-pequeno"
+                                                 text="Seleccione un apartado de la tabla para registrar su entrada, su salida o que no se presentó." />
+                                       </children>
+                                    </HBox>
+                                 </children>
+                              </VBox>
+
+                              <!-- ====== VISTA: DOCENTES ====== -->
+                              <VBox fx:id="viewDocentes" managed="false" spacing="18.0" visible="false">
+                                 <padding>
+                                    <Insets bottom="28.0" left="34.0" right="34.0" top="28.0" />
+                                 </padding>
+                                 <children>
+                                    <VBox spacing="3.0">
+                                       <children>
+                                          <Label styleClass="titulo-pagina" text="Docentes" />
+                                          <Label styleClass="subtitulo-pagina"
+                                                 text="Registro de docentes. El personal de laboratorio elige aquí al docente al solicitar un apartado."
+                                                 wrapText="true" />
+                                       </children>
+                                    </VBox>
+
+                                    <VBox spacing="14.0" styleClass="tarjeta">
+                                       <children>
+                                          <Label styleClass="titulo-seccion" text="Docentes registrados" />
+                                          <TableView fx:id="tblDocentes" prefHeight="320.0" VBox.vgrow="ALWAYS">
+                                             <columns>
+                                                <TableColumn fx:id="colDocNum" prefWidth="140.0" text="Núm. de empleado" />
+                                                <TableColumn fx:id="colDocNombre" prefWidth="260.0" text="Nombre" />
+                                                <TableColumn fx:id="colDocCorreo" prefWidth="240.0" text="Correo" />
+                                             </columns>
+                                          </TableView>
+                                       </children>
+                                    </VBox>
+
+                                    <VBox spacing="14.0" styleClass="tarjeta">
+                                       <children>
+                                          <Label styleClass="titulo-seccion" text="Nuevo docente" />
+                                          <GridPane hgap="18.0" vgap="14.0">
+                                             <columnConstraints>
+                                                <ColumnConstraints hgrow="ALWAYS" percentWidth="33.33" />
+                                                <ColumnConstraints hgrow="ALWAYS" percentWidth="33.33" />
+                                                <ColumnConstraints hgrow="ALWAYS" percentWidth="33.34" />
+                                             </columnConstraints>
+                                             <children>
+                                                <VBox spacing="5.0" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                                                   <children>
+                                                      <Label styleClass="etiqueta-campo" text="Núm. de empleado" />
+                                                      <TextField fx:id="tfDocNum" promptText="Ej. D010" />
+                                                   </children>
+                                                </VBox>
+                                                <VBox spacing="5.0" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                                                   <children>
+                                                      <Label styleClass="etiqueta-campo" text="Nombre" />
+                                                      <TextField fx:id="tfDocNombre" />
+                                                   </children>
+                                                </VBox>
+                                                <VBox spacing="5.0" GridPane.columnIndex="2" GridPane.rowIndex="0">
+                                                   <children>
+                                                      <Label styleClass="etiqueta-campo" text="Correo" />
+                                                      <TextField fx:id="tfDocCorreo" />
+                                                   </children>
+                                                </VBox>
+                                             </children>
+                                          </GridPane>
+                                          <Button fx:id="btnDocAgregar" styleClass="btn-primario" text="Agregar docente" />
+                                       </children>
+                                    </VBox>
+                                 </children>
+                              </VBox>
+
+                              <!-- ====== VISTA: ESPACIOS Y BLOQUEOS ====== -->
+                              <VBox fx:id="viewEspacios" managed="false" spacing="18.0" visible="false">
+                                 <padding>
+                                    <Insets bottom="28.0" left="34.0" right="34.0" top="28.0" />
+                                 </padding>
+                                 <children>
+                                    <VBox spacing="3.0">
+                                       <children>
+                                          <Label styleClass="titulo-pagina" text="Espacios: laboratorios, salones y otros" />
+                                          <Label styleClass="subtitulo-pagina"
+                                                 text="El catálogo se comparte con los demás módulos: lo que agregue aquí también lo verán las coordinaciones."
+                                                 wrapText="true" />
+                                       </children>
+                                    </VBox>
+
+                                    <VBox spacing="14.0" styleClass="tarjeta">
+                                       <children>
+                                          <Label styleClass="titulo-seccion" text="Espacios registrados" />
+                                          <TableView fx:id="tblEspacios" prefHeight="300.0">
+                                             <columns>
+                                                <TableColumn fx:id="colEspId" prefWidth="60.0" text="Clave" />
+                                                <TableColumn fx:id="colEspNombre" prefWidth="190.0" text="Nombre" />
+                                                <TableColumn fx:id="colEspTipo" prefWidth="100.0" text="Tipo" />
+                                                <TableColumn fx:id="colEspEdificio" prefWidth="150.0" text="Edificio" />
+                                                <TableColumn fx:id="colEspCapacidad" prefWidth="80.0" text="Capacidad" />
+                                                <TableColumn fx:id="colEspEquipo" prefWidth="200.0" text="Equipamiento" />
+                                                <TableColumn fx:id="colEspActivo" prefWidth="70.0" text="Activo" />
+                                             </columns>
+                                          </TableView>
+                                          <Button fx:id="btnEspActivar" text="Activar / desactivar seleccionado" />
+                                       </children>
+                                    </VBox>
+
+                                    <VBox alignment="TOP_LEFT" spacing="14.0" styleClass="tarjeta">
+                                       <children>
+                                          <Label styleClass="titulo-seccion" text="Nuevo espacio" />
+                                          <GridPane hgap="18.0" vgap="14.0">
+                                             <columnConstraints>
+                                                <ColumnConstraints hgrow="ALWAYS" percentWidth="33.33" />
+                                                <ColumnConstraints hgrow="ALWAYS" percentWidth="33.33" />
+                                                <ColumnConstraints hgrow="ALWAYS" percentWidth="33.34" />
+                                             </columnConstraints>
+                                             <children>
+                                                <VBox spacing="5.0" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                                                   <children>
+                                                      <Label styleClass="etiqueta-campo" text="Clave" />
+                                                      <TextField fx:id="tfEspId" promptText="Ej. LC3" />
+                                                   </children>
+                                                </VBox>
+                                                <VBox spacing="5.0" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                                                   <children>
+                                                      <Label styleClass="etiqueta-campo" text="Nombre" />
+                                                      <TextField fx:id="tfEspNombre" />
+                                                   </children>
+                                                </VBox>
+                                                <VBox spacing="5.0" GridPane.columnIndex="2" GridPane.rowIndex="0">
+                                                   <children>
+                                                      <Label styleClass="etiqueta-campo" text="Tipo" />
+                                                      <ComboBox fx:id="cbEspTipo" maxWidth="1.7976931348623157E308" />
+                                                   </children>
+                                                </VBox>
+
+                                                <VBox spacing="5.0" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                                                   <children>
+                                                      <Label styleClass="etiqueta-campo" text="Edificio" />
+                                                      <ComboBox fx:id="cbEspEdificio" maxWidth="1.7976931348623157E308" promptText="Seleccione el edificio" />
+                                                   </children>
+                                                </VBox>
+                                                <VBox spacing="5.0" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                                                   <children>
+                                                      <Label styleClass="etiqueta-campo" text="Capacidad" />
+                                                      <TextField fx:id="tfEspCapacidad" text="20" />
+                                                   </children>
+                                                </VBox>
+                                                <VBox spacing="5.0" GridPane.columnIndex="2" GridPane.rowIndex="1">
+                                                   <children>
+                                                      <Label styleClass="etiqueta-campo" text="Responsable" />
+                                                      <TextField fx:id="tfEspResponsable" />
+                                                   </children>
+                                                </VBox>
+
+                                                <VBox spacing="5.0" GridPane.columnIndex="0" GridPane.columnSpan="3" GridPane.rowIndex="2">
+                                                   <children>
+                                                      <Label styleClass="etiqueta-campo" text="Equipamiento" />
+                                                      <TextField fx:id="tfEspEquipo" />
+                                                   </children>
+                                                </VBox>
+                                             </children>
+                                          </GridPane>
+                                          <Button fx:id="btnEspAgregar" styleClass="btn-primario" text="Agregar espacio" />
+                                       </children>
+                                    </VBox>
+
+                                    <VBox spacing="14.0" styleClass="tarjeta">
+                                       <children>
+                                          <Label styleClass="titulo-seccion" text="Bloquear horario de un espacio" />
+                                          <Label styleClass="texto-suave"
+                                                 text="Use un bloqueo para impedir apartados nuevos en ese horario (mantenimiento, eventos, etc.)."
+                                                 wrapText="true" />
+                                          <GridPane hgap="18.0" vgap="14.0">
+                                             <columnConstraints>
+                                                <ColumnConstraints hgrow="ALWAYS" percentWidth="25.0" />
+                                                <ColumnConstraints hgrow="ALWAYS" percentWidth="25.0" />
+                                                <ColumnConstraints hgrow="ALWAYS" percentWidth="25.0" />
+                                                <ColumnConstraints hgrow="ALWAYS" percentWidth="25.0" />
+                                             </columnConstraints>
+                                             <children>
+                                                <VBox spacing="5.0" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                                                   <children>
+                                                      <Label styleClass="etiqueta-campo" text="Edificio" />
+                                                      <ComboBox fx:id="cbBloqEdificio" maxWidth="1.7976931348623157E308" />
+                                                   </children>
+                                                </VBox>
+                                                <VBox spacing="5.0" GridPane.columnIndex="1" GridPane.columnSpan="2" GridPane.rowIndex="0">
+                                                   <children>
+                                                      <Label styleClass="etiqueta-campo" text="Espacio" />
+                                                      <ComboBox fx:id="cbBloqEspacio" maxWidth="1.7976931348623157E308" />
+                                                   </children>
+                                                </VBox>
+                                                <VBox spacing="5.0" GridPane.columnIndex="3" GridPane.rowIndex="0">
+                                                   <children>
+                                                      <Label styleClass="etiqueta-campo" text="Fecha" />
+                                                      <DatePicker fx:id="dpBloqFecha" maxWidth="1.7976931348623157E308" />
+                                                   </children>
+                                                </VBox>
+
+                                                <VBox spacing="5.0" GridPane.columnIndex="0" GridPane.columnSpan="2" GridPane.rowIndex="1">
+                                                   <children>
+                                                      <Label styleClass="etiqueta-campo" text="Motivo" />
+                                                      <TextField fx:id="tfBloqMotivo" promptText="Mantenimiento, evento…" />
+                                                   </children>
+                                                </VBox>
+                                                <VBox spacing="5.0" GridPane.columnIndex="2" GridPane.rowIndex="1">
+                                                   <children>
+                                                      <Label styleClass="etiqueta-campo" text="Desde" />
+                                                      <ComboBox fx:id="cbBloqInicio" maxWidth="1.7976931348623157E308" />
+                                                   </children>
+                                                </VBox>
+                                                <VBox spacing="5.0" GridPane.columnIndex="3" GridPane.rowIndex="1">
+                                                   <children>
+                                                      <Label styleClass="etiqueta-campo" text="Hasta" />
+                                                      <ComboBox fx:id="cbBloqFin" maxWidth="1.7976931348623157E308" />
+                                                   </children>
+                                                </VBox>
+                                             </children>
+                                          </GridPane>
+                                          <Button fx:id="btnBloqAgregar" styleClass="btn-peligro" text="Bloquear horario" />
+                                       </children>
+                                    </VBox>
+                                 </children>
+                              </VBox>
+
+                              <!-- ====== VISTA: REPORTES ====== -->
+                              <VBox fx:id="viewReportes" managed="false" spacing="18.0" visible="false">
+                                 <padding>
+                                    <Insets bottom="28.0" left="34.0" right="34.0" top="28.0" />
+                                 </padding>
+                                 <children>
+                                    <VBox spacing="3.0">
+                                       <children>
+                                          <Label styleClass="titulo-pagina" text="Reporte de uso de espacios" />
+                                          <Label styleClass="subtitulo-pagina"
+                                                 text="Elija el periodo; el reporte se muestra aquí y se guarda como archivo de texto."
+                                                 wrapText="true" />
+                                       </children>
+                                    </VBox>
+
+                                    <VBox spacing="14.0" styleClass="tarjeta">
+                                       <children>
+                                          <HBox alignment="BOTTOM_LEFT" spacing="16.0">
+                                             <children>
+                                                <VBox spacing="5.0">
+                                                   <children>
+                                                      <Label styleClass="etiqueta-campo" text="Desde" />
+                                                      <DatePicker fx:id="dpRepDesde" />
+                                                   </children>
+                                                </VBox>
+                                                <VBox spacing="5.0">
+                                                   <children>
+                                                      <Label styleClass="etiqueta-campo" text="Hasta" />
+                                                      <DatePicker fx:id="dpRepHasta" />
+                                                   </children>
+                                                </VBox>
+                                                <VBox spacing="5.0">
+                                                   <children>
+                                                      <Label styleClass="etiqueta-campo" text="Nombre base del archivo" />
+                                                      <TextField fx:id="tfRepNombre" prefWidth="220.0" text="UsoLaboratorios" />
+                                                   </children>
+                                                </VBox>
+                                                <Button fx:id="btnRepGenerar" styleClass="btn-primario" text="Generar y exportar TXT" />
+                                             </children>
+                                          </HBox>
+                                       </children>
+                                    </VBox>
+
+                                    <TextArea fx:id="taRepSalida" editable="false" prefHeight="420.0"
+                                              promptText="Aquí aparecerá el reporte al generarlo."
+                                              style="-fx-font-family: 'Consolas', 'DejaVu Sans Mono', monospace; -fx-font-size: 13px;"
+                                              VBox.vgrow="ALWAYS" />
+                                 </children>
+                              </VBox>
+
+                           </children>
+                        </StackPane>
+                     </content>
+                  </ScrollPane>
+               </children>
+            </StackPane>
+         </center>
+      </BorderPane>
+
+   </children>
+</StackPane>

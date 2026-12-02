@@ -1,9 +1,14 @@
 module mx.edu.labs {
     requires javafx.controls;
+    requires javafx.fxml;
     requires java.sql;
-    exports mx.edu.labs.ui;
-    exports mx.edu.labs.model;
-    exports mx.edu.labs.service;
-    exports mx.edu.labs.db;
-    exports mx.edu.labs.dao;
+
+    exports application;
+    exports application.Controlador;
+    exports application.Modelo;
+    exports application.Librerias;
+
+    opens application to javafx.graphics;
+    opens application.Controlador to javafx.fxml;
+    opens application.Modelo to javafx.base;
 }
