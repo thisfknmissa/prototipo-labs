@@ -17,3 +17,7 @@ Thumbs.db
 # Archivos auxiliares de Access/UCanAccess y respaldos automáticos de migración
 *.laccdb
 ApartadosLabs_respaldo_*.accdb
+
+# SDK local de JavaFX (si se coloca dentro del proyecto)
+javafx/
+javafx-sdk*/
